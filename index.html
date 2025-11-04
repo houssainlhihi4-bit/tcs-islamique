@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCS ISLAMIQUE - منصة التربية الإسلامية</title>
+    <meta name="description" content="منصة تعليمية إسلامية متكاملة للطلاب - رفع ومشاركة المشاريع التعليمية">
+    <meta name="keywords" content="تربية إسلامية, تعليم, مشاريع طلابية, منصة تعليمية">
+    <meta name="author" content="TCS ISLAMIQUE">
+    <meta name="theme-color" content="#2E7D32">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- شاشة تسجيل الدخول -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <!-- الشعار -->
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-mosque"></i>
+                    <h1>TCS ISLAMIQUE</h1>
+                </div>
+                <p class="tagline">منصة التربية الإسلامية المتكاملة</p>
+            </div>
+
+            <!-- خيارات الدخول -->
+            <div class="login-options">
+                <div class="option-card" onclick="showLoginForm('user')">
+                    <div class="option-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>طالب/مستخدم</h3>
+                    <p>الدخول بحساب مستخدم مسجل</p>
+                    <div class="arrow">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+
+                <div class="option-card" onclick="showLoginForm('admin')">
+                    <div class="option-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>مسؤول النظام</h3>
+                    <p>الدخول بحساب مسؤول</p>
+                    <div class="arrow">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+
+                <div class="option-card" onclick="enterAsGuest()">
+                    <div class="option-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>الدخول كزائر</h3>
+                    <p>مشاهدة المشاريع فقط</p>
+                    <div class="arrow">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نموذج تسجيل الدخول -->
+            <div id="loginForm" class="login-form hidden">
+                <div class="form-header">
+                    <button class="back-btn" onclick="showLoginOptions()">
+                        <i class="fas fa-arrow-right"></i>
+                        رجوع
+                    </button>
+                    <h2 id="formTitle">تسجيل الدخول</h2>
+                </div>
+
+                <!-- معلومات الحسابات -->
+                <div class="accounts-info">
+                    <div class="info-card">
+                        <h4><i class="fas fa-users"></i> الحسابات المتاحة:</h4>
+                        <div class="accounts-list">
+                            <div class="account-item">
+                                <strong>الطلاب:</strong>
+                                <div class="student-accounts">
+                                    <div class="student-account">
+                                        <span class="student-name">حسين</span>
+                                        <span class="student-email">houssain@tcs-islamique.com</span>
+                                    </div>
+                                    <div class="student-account">
+                                        <span class="student-name">آدم</span>
+                                        <span class="student-email">adam@tcs-islamique.com</span>
+                                    </div>
+                                    <div class="student-account">
+                                        <span class="student-name">آية</span>
+                                        <span class="student-email">aya@tcs-islamique.com</span>
+                                    </div>
+                                    <div class="student-account">
+                                        <span class="student-name">فاطمة</span>
+                                        <span class="student-email">fatima@tcs-islamique.com</span>
+                                    </div>
+                                    <div class="student-account">
+                                        <span class="student-name">رضا</span>
+                                        <span class="student-email">reda@tcs-islamique.com</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="account-item">
+                                <strong>المسؤول:</strong>
+                                <span>admin@tcs-islamique.com</span>
+                            </div>
+                            <div class="password-note">
+                                <i class="fas fa-key"></i>
+                                كلمة المرور: <strong>hoho123</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="userLoginForm">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="houssain@tcs-islamique.com" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                    </button>
+                </form>
+
+                <div id="loginMessage" class="message"></div>
+            </div>
+        </div>
+
+        <!-- الموجة الديكورية -->
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- الموقع الرئيسي -->
+    <div id="mainSite" class="main-site hidden">
+        <!-- الرأس -->
+        <header class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="site-logo">
+                        <i class="fas fa-mosque"></i>
+                        <div>
+                            <h2>TCS ISLAMIQUE</h2>
+                            <span id="userRoleDisplay">منصة التربية الإسلامية</span>
+                        </div>
+                    </div>
+
+                    <nav class="main-nav">
+                        <a href="#home" class="nav-link active"><i class="fas fa-home"></i> الرئيسية</a>
+                        <a href="#projects" class="nav-link"><i class="fas fa-project-diagram"></i> المشاريع</a>
+                        <a href="#gallery" class="nav-link"><i class="fas fa-images"></i> المعرض الإسلامي</a>
+                        <a href="#upload" class="nav-link" id="uploadLink"><i class="fas fa-upload"></i> رفع مشروع</a>
+                        <a href="#admin" class="nav-link hidden" id="adminLink"><i class="fas fa-cogs"></i> الإدارة</a>
+                    </nav>
+
+                    <div class="user-menu">
+                        <div class="user-info">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">مستخدم</span>
+                        </div>
+                        <button id="logoutBtn" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- قسم الترحيب -->
+            <section id="home" class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h1 id="welcomeTitle">مرحباً بك في TCS ISLAMIQUE</h1>
+                            <p class="hero-description">
+                                منصة تعليمية متكاملة لمادة التربية الإسلامية، تتيح للطلاب رفع مشاريعهم 
+                                ومشاركتها في بيئة آمنة ومحفزة للإبداع.
+                            </p>
+                            <div class="hero-stats">
+                                <div class="stat">
+                                    <i class="fas fa-project-diagram"></i>
+                                    <div>
+                                        <h3 id="projectsCount">0</h3>
+                                        <span>مشروع مرفوع</span>
+                                    </div>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-users"></i>
+                                    <div>
+                                        <h3>5</h3>
+                                        <span>طالب نشط</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم رفع المشاريع -->
+            <section id="upload" class="upload-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-cloud-upload-alt"></i> رفع مشروع جديد</h2>
+                        <p>شارك مشاريعك التعليمية مع زملائك</p>
+                    </div>
+                    
+                    <form id="uploadForm" class="upload-form">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="projectName"><i class="fas fa-pen"></i> اسم المشروع</label>
+                                <input type="text" id="projectName" placeholder="أدخل اسم المشروع" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="fileType"><i class="fas fa-file"></i> نوع الملف</label>
+                                <select id="fileType" required>
+                                    <option value="">اختر نوع الملف</option>
+                                    <option value="pdf">PDF</option>
+                                    <option value="ppt">عرض تقديمي (PPT)</option>
+                                    <option value="audio">ملف صوتي</option>
+                                    <option value="image">صورة</option>
+                                    <option value="video">فيديو</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="projectDescription"><i class="fas fa-align-left"></i> وصف المشروع</label>
+                            <textarea id="projectDescription" rows="4" placeholder="اكتب وصفاً مختصراً للمشروع..."></textarea>
+                        </div>
+                        
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>رفع المشاريع التعليمية</h4>
+                            <p>اسحب وأفلت الملف هنا <strong>أو</strong> <span class="browse-text">اضغط للتصفح</span></p>
+                            <button type="button" class="browse-btn" onclick="document.getElementById('fileUpload').click()">
+                                <i class="fas fa-folder-open"></i>
+                                تصفح الملفات من جهازك
+                            </button>
+                            <input type="file" id="fileUpload" hidden>
+                            <div class="upload-help">
+                                <i class="fas fa-info-circle"></i>
+                                يدعم: PDF, PPT, صور, صوتيات, فيديو (بحد أقصى 10MB)
+                            </div>
+                        </div>
+                        <div class="file-info" id="fileInfo"></div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-upload"></i>
+                            رفع المشروع
+                        </button>
+                    </form>
+                    
+                    <div id="uploadMessage" class="message"></div>
+                </div>
+            </section>
+
+            <!-- قسم المشاريع -->
+            <section id="projects" class="projects-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-project-diagram"></i> المشاريع المرفوعة</h2>
+                        <p>استعرض أحدث المشاريع المقدمة من الطلاب</p>
+                    </div>
+                    
+                    <div class="projects-filter">
+                        <button class="filter-btn active" data-filter="all">الكل</button>
+                        <button class="filter-btn" data-filter="pdf">PDF</button>
+                        <button class="filter-btn" data-filter="ppt">عروض تقديمية</button>
+                        <button class="filter-btn" data-filter="image">صور</button>
+                        <button class="filter-btn" data-filter="audio">ملفات صوتية</button>
+                    </div>
+                    
+                    <div id="projectsList" class="projects-grid">
+                        <!-- المشاريع تضاف هنا -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم المعرض الإسلامي -->
+            <section id="gallery" class="gallery-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-images"></i> المعرض الإسلامي</h2>
+                        <p>مجموعة مختارة من الرموز والتصاميم الإسلامية</p>
+                    </div>
+                    
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <div class="gallery-icon">
+                                <i class="fas fa-mosque"></i>
+                            </div>
+                            <div class="gallery-overlay">
+                                <h4>المساجد</h4>
+                                <p>بيوت الله تعالى</p>
+                            </div>
+                        </div>
+                        
+                        <div class="gallery-item">
+                            <div class="gallery-icon">
+                                <i class="fas fa-quran"></i>
+                            </div>
+                            <div class="gallery-overlay">
+                                <h4>القرآن الكريم</h4>
+                                <p>كتاب الله المنزل</p>
+                            </div>
+                        </div>
+                        
+                        <div class="gallery-item">
+                            <div class="gallery-icon">
+                                <i class="fas fa-star-and-crescent"></i>
+                            </div>
+                            <div class="gallery-overlay">
+                                <h4>الهلال الإسلامي</h4>
+                                <p>رمز الحضارة الإسلامية</p>
+                            </div>
+                        </div>
+                        
+                        <div class="gallery-item">
+                            <div class="gallery-icon">
+                                <i class="fas fa-pray"></i>
+                            </div>
+                            <div class="gallery-overlay">
+                                <h4>الصلاة</h4>
+                                <p>ركن الإسلام الثاني</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item">
+                            <div class="gallery-icon">
+                                <i class="fas fa-kaaba"></i>
+                            </div>
+                            <div class="gallery-overlay">
+                                <h4>الكعبة المشرفة</h4>
+                                <p>قبلة المسلمين</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item">
+                            <div class="gallery-icon">
+                                <i class="fas fa-hands-praying"></i>
+                            </div>
+                            <div class="gallery-overlay">
+                                <h4>الدعاء</h4>
+                                <p>مناجاة الله تعالى</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- لوحة الإدارة -->
+            <section id="admin" class="admin-section hidden">
+                <div class="container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-cogs"></i> لوحة تحكم المسؤول</h2>
+                        <p>إدارة المشاريع والمستخدمين في المنصة</p>
+                    </div>
+                    
+                    <div class="admin-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-project-diagram"></i>
+                            <div>
+                                <h3 id="adminProjectsCount">0</h3>
+                                <span>إجمالي المشاريع</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h3>5</h3>
+                                <span>طالب مسجل</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-eye"></i>
+                            <div>
+                                <h3 id="activeProjectsCount">0</h3>
+                                <span>مشروع نشط</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-content">
+                        <h3><i class="fas fa-list"></i> إدارة المشاريع</h3>
+                        <div id="adminProjectsList" class="admin-projects">
+                            <!-- قائمة المشاريع للإدارة -->
+                        </div>
+                    </div>
+
+                    <!-- قسم تحميل الأرشيف -->
+                    <div class="admin-content">
+                        <h3><i class="fas fa-file-archive"></i> تحميل الأرشيف الشامل</h3>
+                        <div class="download-section">
+                            <p>يمكنك تحميل جميع مشاريع الطلاب في ملف ZIP واحد:</p>
+                            <button class="btn btn-primary" onclick="downloadAllProjects()">
+                                <i class="fas fa-download"></i>
+                                تحميل الأرشيف الشامل (.ZIP)
+                            </button>
+                            <p class="file-info">
+                                <small><i class="fas fa-info-circle"></i> سيتم تحميل جميع المشاريع مع ملف معلومات عن كل مشروع</small>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="admin-content">
+                        <h3><i class="fas fa-download"></i> تحميل الملفات الفردية</h3>
+                        <div class="download-section">
+                            <p>يمكنك تحميل المشاريع الفردية من خلال لوحة إدارة المشاريع أعلاه</p>
+                            <div class="file-limits">
+                                <h4><i class="fas fa-exclamation-triangle"></i> حدود الملفات:</h4>
+                                <ul>
+                                    <li>الحد الأقصى لحجم الملف الواحد: <strong>10 ميجابايت</strong></li>
+                                    <li>الأنواع المسموحة: PDF, PPT, صور, صوتيات, فيديو</li>
+                                    <li>جميع الملفات محفوظة بشكل آمن</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- الفوتر -->
+        <footer class="main-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <div class="footer-logo">
+                            <i class="fas fa-mosque"></i>
+                            <h3>TCS ISLAMIQUE</h3>
+                        </div>
+                        <p>منصة تربوية إسلامية تهدف إلى تعزيز التعليم الشرعي والإبداع الطلابي</p>
+                        <div class="copyright">
+                            <p><i class="fas fa-copyright"></i> 2024 TCS ISLAMIQUE. جميع الحقوق محفوظة</p>
+                            <p class="rights">هذا الموقع مخصص للأغراض التعليمية فقط - يمنع النسخ أو التوزيع دون إذن</p>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>روابط سريعة</h4>
+                        <a href="#home">الرئيسية</a>
+                        <a href="#projects">المشاريع</a>
+                        <a href="#gallery">المعرض الإسلامي</a>
+                        <a href="#upload">رفع مشروع</a>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>اتصل بنا</h4>
+                        <p><i class="fas fa-envelope"></i> info@tcs-islamique.com</p>
+                        <p><i class="fas fa-phone"></i> +212 123 456 789</p>
+                        <p><i class="fas fa-map-marker-alt"></i> المغرب</p>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>تم التطوير بدقة وحب لخدمة التعليم الإسلامي</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
